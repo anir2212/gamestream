@@ -2,6 +2,14 @@
 
 Commit IDs in dated experiment records refer to the local implementation repository; this public snapshot has a separate Git history.
 
+## 10 December 2026 retained-volume consumer-path diagnostic
+
+This is an **unscored, post-failure inspection**, not a repeat of the 9 December frozen acceptance test. The [diagnostic protocol](docs/RETAINED_GROUP_DIAGNOSTIC_PROTOCOL.md) was committed alone at `5bc2436`, the [reader](scripts/retained_group_diagnostic.py) at `8ae0025` and its import fix at `4ae1e38`, all before this inspection. It restarted only the retained `gamestream-isolated-repeat-20261209` three-broker project, without creating a topic or publishing records. The [saved JSON](bench/retained_group_diagnostic_2026-12-10.json) records protocol/image/commit, exact keys, broker metadata, both read paths and cleanup.
+
+All six existing topic partitions reported leader 2 and ISR {1,2,3}. A new consumer group received all six assignments in **3.180 s** and read **200/200** previously acknowledged keys in **3.353 s**, with no errors or unexpected keys. Explicit assignment from offset beginning read the same **200/200** in **0.515 s**. The project brokers were stopped with `compose down` without deleting their volumes; other containers were untouched. Host free disk was **21,394,056 KiB** before startup and **21,388,052 KiB** after cleanup.
+
+This later read shows the retained keys are accessible through both consumer paths on a new restart. It does **not** explain why the 9 December fresh group read 0/200 within its 45-second scored deadline, or why the first separate one-broker producer stage timed out. The earlier failed verdicts remain failed. No registry, Avro publish, lakehouse, serving, dashboard or multi-day path ran.
+
 ## 9 December 2026 isolated Kafka restart checks
 
 The [first protocol](docs/ISOLATED_KAFKA_PROTOCOL.md) was committed at `f94de41` and its [runner](scripts/isolated_kafka_check.py) at `6d8266e` before scoring. It used a fresh three-broker Compose project, the cached Kafka 3.9.1 image, RF3/minimum ISR2 and a six-partition topic. The [first scored run](bench/isolated_kafka_2026-12-09_first.json) **failed** its frozen one-broker criterion: 100/100 writes were acknowledged with three brokers, **0/100** after broker 3 stopped, and 0/10 after broker 2 also stopped. The 100 acknowledged keys were all read back after recovery. The client recorded local delivery timeouts in the one-broker step. The first result must not be described as a passing availability check.
