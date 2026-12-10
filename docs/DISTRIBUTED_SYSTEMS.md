@@ -2,7 +2,11 @@
 
 ## What was actually run
 
-The three-broker KRaft experiment is scripted in `bench/kafka_faults.py`; exact one-run counts and timings are in `RESULTS.md` and machine-readable `bench/kafka_fault_results.json`. The topic has six partitions, replication factor 3, and minimum ISR 2. The producer sets `acks=all` and `enable.idempotence=true`.
+The three-broker KRaft experiment is scripted in `bench/kafka_faults.py`; the dated 16 October counts and timings are in `RESULTS.md` and machine-readable `bench/kafka_fault_results.json`. The topic has six partitions, replication factor 3, and minimum ISR 2. The producer sets `acks=all` and `enable.idempotence=true`.
+
+On 9 December, a new isolated run of that sequence failed its one-broker criterion: 0/100 writes acknowledged after broker 3 stopped, versus 100/100 healthy. A later metadata inspection showed ISR {1,2}, and a separately frozen readiness follow-up on different fresh volumes passed 100/100 with one broker down and read back 200/200 acknowledged keys. Read the [dated results](../RESULTS.md#9-december-2026-isolated-kafka-restart-checks) together. The readiness poll completed in 0.014 s, so the run does not prove the additional poll fixed the failure. The discrepancy is a reliability question for the local broker/client path, not evidence that the 16 October result can be generalized.
+
+A third frozen no-poll repeat on fresh volumes acknowledged 100/100 with one broker down, but its immediate group readback found 0/200 acknowledged keys before its 45-second deadline, so that scored run also failed. A later unscored direct partition read after another restart found all 200 keys. The [dated evidence](../RESULTS.md#9-december-2026-isolated-kafka-restart-checks) supports no permanent-loss claim and no identified cause: broker/controller recovery, consumer-group readiness and the short test boundaries remain possibilities, not established explanations.
 
 When broker 3 stopped, the two remaining replicas still satisfied minimum ISR and all 100 attempted records received acknowledgements. When broker 2 also stopped, 10 attempted records timed out without acknowledgement. The test restarted both brokers and consumed all 200 acknowledged keys. This demonstrates the configured availability boundary for **this local run**. It does not prove that all possible failures or power-loss timings are loss-free. A timeout means the producer does not know whether an unacknowledged write reached a replica; an application must retry with its own event ID and deduplicate downstream.
 

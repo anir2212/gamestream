@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 import time
@@ -78,7 +79,30 @@ def read_keys(expected: int) -> list[str]:
     return keys
 
 
-def main() -> None:
+def wait_one_down_ready(admin: AdminClient) -> dict:
+    started = time.monotonic()
+    deadline = started + 30
+    last: list[dict] = []
+    while time.monotonic() < deadline:
+        try:
+            partitions = admin.list_topics(topic=TOPIC, timeout=5).topics[TOPIC].partitions
+            last = [
+                {"partition": number, "leader": value.leader, "isr": sorted(value.isrs)}
+                for number, value in sorted(partitions.items())
+            ]
+            if len(last) == 6 and all(
+                row["leader"] in (1, 2) and row["isr"] == [1, 2] for row in last
+            ):
+                return {"ready": True, "wait_seconds": round(time.monotonic() - started, 3),
+                        "partitions": last}
+        except Exception:
+            pass
+        time.sleep(1)
+    raise RuntimeError(f"one-down metadata not ready after 30 seconds: {last}")
+
+
+def main(*, output: Path | None = None, require_new_topic: bool = False,
+         wait_for_one_down: bool = False) -> dict:
     admin = AdminClient({"bootstrap.servers": BROKERS})
     future = admin.create_topics([NewTopic(
         TOPIC, num_partitions=6, replication_factor=3,
@@ -87,12 +111,15 @@ def main() -> None:
     try:
         future.result(30)
     except Exception as exc:
-        if "TOPIC_ALREADY_EXISTS" not in str(exc):
+        if require_new_topic or "TOPIC_ALREADY_EXISTS" not in str(exc):
             raise
     baseline = send("healthy", 100)
+    readiness = None
     try:
         compose("stop", "broker3")
         time.sleep(5)
+        if wait_for_one_down:
+            readiness = wait_one_down_ready(admin)
         one_down = send("one-down", 100)
         compose("stop", "broker2")
         time.sleep(3)
@@ -107,11 +134,13 @@ def main() -> None:
         "topic": TOPIC, "replication_factor": 3, "min_insync_replicas": 2,
         "healthy": baseline, "one_broker_stopped": one_down,
         "two_brokers_stopped": two_down,
+        "one_down_readiness": readiness,
         "acknowledged_unique": len(acknowledged),
         "consumed_unique": len(set(consumed)),
         "missing_acknowledged_keys": sorted(acknowledged - set(consumed)),
     }
-    (ROOT / "bench" / "kafka_fault_results.json").write_text(json.dumps(result, indent=2) + "\n")
+    destination = output or ROOT / "bench" / "kafka_fault_results.json"
+    destination.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({key: value for key, value in result.items()
                       if key not in {"healthy", "one_broker_stopped", "two_brokers_stopped"}},
                      indent=2))
@@ -120,7 +149,21 @@ def main() -> None:
                      indent=2))
     if result["missing_acknowledged_keys"]:
         raise SystemExit("Data loss: an acknowledged record was not read back")
+    return result
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--project", default="gamestream-full")
+    parser.add_argument("--topic", default=TOPIC)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--require-new-topic", action="store_true")
+    parser.add_argument("--wait-for-one-down", action="store_true")
+    args = parser.parse_args()
+    COMPOSE = ["docker", "compose", "-p", args.project, "-f",
+               str(ROOT / "compose" / "compose.yaml")]
+    TOPIC = args.topic
+    if args.output and args.output.exists():
+        parser.error(f"refusing to overwrite {args.output}")
+    main(output=args.output, require_new_topic=args.require_new_topic,
+         wait_for_one_down=args.wait_for_one_down)
