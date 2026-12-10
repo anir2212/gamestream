@@ -1,0 +1,90 @@
+{
+  "date_sgt": "2026-12-10T17:39:43.550199+08:00",
+  "scope": "unscored post-failure retained-volume diagnostic",
+  "protocol": "docs/RETAINED_GROUP_DIAGNOSTIC_PROTOCOL.md",
+  "protocol_sha256": "326e847ba83c9507655c59c653eb8244039e588d0ab02c571249476980a621e7",
+  "commit_before_run": "4ae1e38558d2af384d6129bf5405b69e53cf4eec",
+  "project": "gamestream-isolated-repeat-20261209",
+  "topic": "availability_probe_repeat_20261209",
+  "expected_acknowledged": 200,
+  "free_kib_before": 21394056,
+  "status": "observed",
+  "problems": [],
+  "docker_memory_bytes": 12528242688,
+  "image_id": "sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed",
+  "partitions": [
+    {
+      "partition": 0,
+      "leader": 2,
+      "isr": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "partition": 1,
+      "leader": 2,
+      "isr": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "partition": 2,
+      "leader": 2,
+      "isr": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "partition": 3,
+      "leader": 2,
+      "isr": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "partition": 4,
+      "leader": 2,
+      "isr": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "partition": 5,
+      "leader": 2,
+      "isr": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "group_read": {
+    "assigned_after_seconds": 3.18,
+    "assigned_partitions": 6,
+    "unique_keys": 200,
+    "missing_acknowledged_keys": [],
+    "unexpected_keys": [],
+    "errors": [],
+    "elapsed_seconds": 3.353
+  },
+  "direct_read": {
+    "assigned_partitions": 6,
+    "unique_keys": 200,
+    "missing_acknowledged_keys": [],
+    "unexpected_keys": [],
+    "errors": [],
+    "elapsed_seconds": 0.515
+  },
+  "compose_down_exit_code": 0,
+  "free_kib_after": 21388052
+}
