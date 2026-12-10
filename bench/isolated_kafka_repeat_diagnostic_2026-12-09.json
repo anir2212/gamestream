@@ -1,0 +1,7 @@
+{
+  "scope": "unscored read-only diagnosis on retained repeat volumes",
+  "date_sgt": "2026-12-09T19:24:59.208122+08:00",
+  "expected_acknowledged": 200,
+  "diagnostic_error": "TimeoutExpired(['docker', 'exec', '07ee812d7b4ce8745821560ee1447d90f7618d07ba7b6bd72e4efdff378b34dc', '/opt/kafka/bin/kafka-topics.sh', '--bootstrap-server', 'localhost:9092', '--list'], 15)",
+  "compose_down_exit_code": 0
+}
