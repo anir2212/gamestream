@@ -1,6 +1,60 @@
 # GameStream measured results
 
-Commit IDs in dated experiment records refer to the local implementation repository; this public snapshot has a separate Git history.
+## 10 December 2026 unscored broker trace study of the two failed Kafka runs
+
+This is an **unscored diagnostic trace study**. It produces no scored result and changes none: the 9 December first scored run (**0/100** one-broker acknowledgements) and the 9 December no-poll repeat (**0/200** keys read before its 45-second deadline) both **remain failed**. Explaining a failure does not retroactively convert it into a pass, and the separately declared readiness follow-up and the 10 December retained-volume read are not generalised by anything below.
+
+The [trace protocol](docs/BROKER_TRACE_PROTOCOL.md) was committed alone at `0907cfd`, SHA-256 `3a0339f4b0fa3bed63c788c5c4e8255712e34a5781008262ca455e75a480ff94`, before any capture; the [capture script](scripts/broker_trace_study.py) followed at `7e6d897`. It names the four hypotheses, the decision rule and the author's prior knowledge. Phase 1 decoded the retained KRaft metadata logs and topic segments of both failed clusters through throwaway read-only containers; no broker was started and no volume was modified. The [saved JSON](bench/broker_trace_forensic_2026-12-10.json) holds 663 metadata records for the first cluster and 25,217 for the repeat cluster, with per-broker segment key sets and SHA-256 digests of every decoded dump. All data is synthetic, authored keys on one laptop.
+
+**Phase 2 was skipped, as the protocol's gate required.** The gate is a single evaluation at the end of phase 1, and at that moment free disk measured **10.79 GiB** (11,312,492 KiB) against the frozen 12 GiB floor, so the instrumented reproduction with librdkafka client tracing did not run. Nothing was deleted to make room. Free disk later rose to about 12 GiB once this project's own brokers were stopped; the one-shot gate was deliberately **not** re-evaluated, because re-rolling a frozen precondition until it passes is the same move as retuning a failed run.
+
+### Failure A, first scored run: partition availability and durability ruled out
+
+Timestamps below are from the retained metadata log and segments, in SGT. The topic was created at 19:06:51.579 with leaders 3, 1, 2, 1, 2, 3 and all three replicas in sync, and all 100 healthy records carry `CreateTime` 19:06:51.615. Broker 3's controlled shutdown was recorded at **19:06:52.881**, and in that same metadata batch every one of the six partitions moved to a leader in {1,2} with ISR exactly {1,2}. The next change to those partitions was **19:07:07.432**, broker 2's controlled shutdown. So for 14.55 s covering the whole 8.065 s one-down send, all six partitions had a committed leader in {1,2} and two in-sync replicas. Broker 3 was fenced on session timeout at 19:07:06.500.
+
+All three retained broker volumes contain exactly **100 records and 100 unique keys, every one prefixed `healthy`**. No `one-down` or `two-down` record exists on any replica, including each partition's leader. Nothing was accepted and lost, and nothing was appended without an acknowledgement.
+
+By the protocol's pre-committed rule this **excludes H1** (late partition leadership) and **H3** (durability loss) and leaves A **narrowed to H4**: the host producer never put the records on the wire. Within H4 the metadata log identifies one specific candidate. Each send step builds a **new** idempotent producer, which must obtain a producer ID before any produce request, and a producer-ID block is a controller-quorum write. The three `PRODUCER_IDS_RECORD`s are at **19:06:51.725 by broker 3** (`nextProducerId` 1000, the block the healthy batches' `producerId` 0 came from), **19:07:08.148 by broker 2** (2000) and **19:07:22.777 by broker 1** (3000). Broker 3 held the only existing block and was gone; the replacement block was committed about **1.6 s after the 8.065 s delivery timeout had already expired**. Across that window the metadata-log leader epoch went **1 → 3 at 19:06:57.466 → 10 at 19:07:22.712**, so the controller quorum changed leaders repeatedly, consuming epochs 4–9 unrecorded, while the block was outstanding. The repeat cluster is the control: there the equivalent block was committed at **19:22:40.173 inside a 1.570 s one-down send that acknowledged 100/100**, while the metadata-log leader epoch was still 1.
+
+This candidate is **not declared demonstrated**. The 9 December client ran with `log_level=3` and no librdkafka `debug`, so no client trace of either failure exists and the producer's own state during those 8 seconds is unobserved; the records show when the controller committed each block, not which client request caused it. The inference that node 3 held raft leadership — an election followed 4.6 s after a node left — is an inference, not a decoded leader identity. Phase 2 is what would settle it.
+
+### Failure B, no-poll repeat run: a coordinator topic created with one in-sync replica
+
+All three retained volumes of the repeat cluster contain **200 records and 200 unique keys, 100 `healthy` and 100 `one-down`**, so every acknowledged record was fully replicated and **H3 is excluded** there too. The failure is entirely on the read path.
+
+`__consumer_offsets` was created at **19:23:02.593** — on 9 December, inside the readback window — and every one of its **50 partitions was recorded with leader 1 and ISR `[1]`**, with replicas spanning [1,2,3]. The topic carries the broker-wide `min.insync.replicas=2`, confirmed in the live describe captured before the retained brokers were touched. The reason only broker 1 was eligible is that **no `REGISTER_BROKER_RECORD` for broker 2 or broker 3 appears between 19:22:40.173 and 19:23:46.988**: the runner's fixed 8-second wait after `compose start broker2 broker3` elapsed before either restarted broker re-registered, and their registrations were only replaced at 19:25:14.868 and later, during the separate unscored 19:25 inspection. Across the readback the metadata-log leader epoch climbed **13 times, from 13 at 19:23:02.557 to 41 at 19:23:46.182**, roughly one controller leader change every 3.2 s. The run ended at 19:23:46.988 when `compose down` set the probe partitions to leader -1. Every one of the 50 partitions of both clusters, at creation, is committed in [`bench/offsets_topic_partitions_2026-12-10.json`](bench/offsets_topic_partitions_2026-12-10.json): re-derived read-only on 11 December by `scripts/offsets_topic_rederive.py` from the same retained dumps, verified against the dump SHA-256 already recorded in the phase-1 evidence, which itself committed only partitions 0-2. The re-derivation starts no broker and is not a new run.
+
+The first run supplies the control from the same retained data: its readback **succeeded** because `__consumer_offsets` was created there at **19:07:28.235 with all 50 partitions in-sync on {1,3}** — two in-sync replicas each, leaders split 26 on broker 1 and 24 on broker 3 — after broker 3 had re-registered at 19:07:22.811 and been unfenced at 19:07:23.309.
+
+So the narrowed mechanism for B is that the group coordinator's internal topic was created while a single broker was eligible, leaving every partition one in-sync replica against a minimum of two, so the fresh group's state could not be persisted and it never received an assignment inside its 45-second deadline. This is **not declared demonstrated** either, for a reason worth recording plainly: the protocol's "demonstrated" clause for B required that no 9 December `__consumer_offsets` topic record exist, and its exclusion clause tested whether that topic's partitions had **leaders** before the deadline rather than enough **in-sync replicas**. Both clauses were mis-specified against the mechanism the evidence now points to. The frozen protocol is left unedited and the verdict is not upgraded to fit the finding.
+
+### Phase 2 is permanently skipped, and a coordinator error is recorded here
+
+Phase 2 is **skipped for good**, on the frozen protocol's own terms. The protocol conditions it on a
+single moment: "Phase 2 runs only if, **at the moment phase 1 finishes**, `df -h /` reports at least
+12 GiB free and at least 60 minutes remain before 23:45 SGT. If either gate fails, phase 2 is skipped
+and recorded as skipped with the measured reason; this is not a failure of the study." At that moment
+free disk was **10.79 GiB** and the deadline has since passed, so **both gates failed** and the protocol
+provides no way to re-evaluate them.
+
+On 11 December the coordinator nevertheless launched a phase-2 run, reasoning that disk had risen to
+21 GiB through a deliberate authorised cleanup rather than by waiting for a better reading. **That was
+wrong.** The gate is bound to a past moment, not to a disk level, and the earlier decision not to
+re-roll it was correct. The error came from relying on a summary of the protocol instead of its text.
+No phase-2 run ever started: no `gamestream-trace-20261210` project, container or volume was created,
+and nothing was measured, so no result is affected. `scripts/broker_trace_repro.py` (`2b52a8f`)
+was committed before any run and is retained as reusable code, **but it must not be run under this
+protocol**. A reproduction, if it is ever wanted, needs its own separately frozen protocol with its own
+gates.
+
+Phase 2 was in any case **corroboration only** by this protocol's own statement: reproducing a one-down
+timeout would support the mechanism, and "not reproducing one in 5 cycles" is explicitly **not** evidence
+that the mechanism is absent. So both failures remain narrowed-but-unestablished exactly as recorded
+above, and nothing about that changes.
+
+### Verdict
+
+Both failures are **narrowed to one specific mechanism each, with alternatives ruled out by saved evidence; neither cause is declared established.** Ruled out for both: permanent data loss, and for A also partition-level unavailability. Still open: whether A's producer was blocked in producer-ID acquisition rather than something else client-side, and whether B's coordinator rejected group-state writes for want of a second in-sync replica rather than for another reason. What would settle both is the protocol's phase 2 — an instrumented reproduction on fresh volumes with librdkafka `debug=broker,msg,metadata,protocol,cgrp`, 250 ms partition-metadata sampling and controller-epoch capture per cycle — which needs about 3 GiB more free disk than this host had. Nothing here is a production, capacity or durability claim, and no registry, Avro, Spark, Iceberg, ClickHouse, Airflow, Superset or multi-day path ran.
 
 ## 10 December 2026 retained-volume consumer-path diagnostic
 

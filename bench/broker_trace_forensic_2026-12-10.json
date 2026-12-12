@@ -1,0 +1,4034 @@
+{
+  "date_sgt": "2026-12-10T21:02:38+08:00",
+  "study": "unscored broker/client trace study",
+  "scored": false,
+  "protocol": "docs/BROKER_TRACE_PROTOCOL.md",
+  "protocol_sha256": "3a0339f4b0fa3bed63c788c5c4e8255712e34a5781008262ca455e75a480ff94",
+  "commit_before_run": "7e6d8972ce78cd2240286680b93f7233dfaebc11",
+  "image": "apache/kafka:3.9.1",
+  "image_id": "sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed",
+  "free_kib_before": 11318748,
+  "phase": 1,
+  "note": "Phase 1 reads retained volumes read-only through throwaway containers and starts no broker. It explains nothing away: the 9 December scored runs for failures A and B remain failed and are not reconsidered here.",
+  "clusters": {
+    "first": {
+      "failure": "A",
+      "project": "gamestream-isolated-20261209",
+      "topic": "availability_probe_20261209",
+      "scored_evidence": "bench/isolated_kafka_2026-12-09_first.json",
+      "metadata_source_volume": "gamestream-isolated-20261209_broker1_data",
+      "metadata_dump": {
+        "bytes": 196069,
+        "sha256": "982c11afa6cd9d172177d3de5ca52e2f207dba02daaba35ccfd12a6131dcfc2b"
+      },
+      "metadata_record_count": 663,
+      "metadata_span_sgt": [
+        "2026-12-09T19:06:48.023+08:00",
+        "2026-12-09T19:08:46.188+08:00"
+      ],
+      "metadata_log_leader_epoch_changes": [
+        {
+          "at_sgt": "2026-12-09T19:06:48.023+08:00",
+          "base_offset": 0,
+          "metadata_log_leader_epoch": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:57.466+08:00",
+          "base_offset": 41,
+          "metadata_log_leader_epoch": 3
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:22.712+08:00",
+          "base_offset": 72,
+          "metadata_log_leader_epoch": 10
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:27.669+08:00",
+          "base_offset": 275,
+          "metadata_log_leader_epoch": 12
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:39.092+08:00",
+          "base_offset": 532,
+          "metadata_log_leader_epoch": 13
+        }
+      ],
+      "topic_ids": {
+        "availability_probe_20261209": "QWo1-96TQJqABwOJE5zGpQ",
+        "__consumer_offsets": "DxIOed76TlKivK_v2OOvzQ"
+      },
+      "cluster_events": [
+        {
+          "at_sgt": "2026-12-09T19:06:48.023+08:00",
+          "offset": 0,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:48.094+08:00",
+          "offset": 5,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 5,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:48.094+08:00",
+          "offset": 6,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 6,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:48.094+08:00",
+          "offset": 7,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 7,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:48.094+08:00",
+          "offset": 8,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 3
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:48.230+08:00",
+          "offset": 9,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:48.230+08:00",
+          "offset": 10,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 7,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:48.230+08:00",
+          "offset": 11,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 2
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:48.278+08:00",
+          "offset": 12,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 5,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:48.278+08:00",
+          "offset": 13,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 6,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:51.579+08:00",
+          "offset": 21,
+          "type": "TOPIC_RECORD",
+          "name": "availability_probe_20261209"
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:51.725+08:00",
+          "offset": 29,
+          "type": "PRODUCER_IDS_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 7,
+          "nextProducerId": 1000
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:52.881+08:00",
+          "offset": 32,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 7,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:57.466+08:00",
+          "offset": 41,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:06.500+08:00",
+          "offset": 59,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 7,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:07.432+08:00",
+          "offset": 62,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 6,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:08.148+08:00",
+          "offset": 71,
+          "type": "PRODUCER_IDS_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 6,
+          "nextProducerId": 2000
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:22.712+08:00",
+          "offset": 72,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:22.777+08:00",
+          "offset": 73,
+          "type": "PRODUCER_IDS_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 5,
+          "nextProducerId": 3000
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:22.811+08:00",
+          "offset": 74,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 74,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:22.811+08:00",
+          "offset": 75,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 3
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:22.811+08:00",
+          "offset": 76,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 2
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:23.309+08:00",
+          "offset": 78,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 74,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:28.235+08:00",
+          "offset": 94,
+          "type": "TOPIC_RECORD",
+          "name": "__consumer_offsets"
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:31.752+08:00",
+          "offset": 155,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 6,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 158,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 74,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 215,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 5,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.779+08:00",
+          "offset": 273,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 5,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.779+08:00",
+          "offset": 274,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 74,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:27.669+08:00",
+          "offset": 275,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:27.799+08:00",
+          "offset": 276,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 276,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:27.799+08:00",
+          "offset": 277,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 277,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:27.799+08:00",
+          "offset": 278,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 278,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:27.856+08:00",
+          "offset": 279,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 3
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:27.892+08:00",
+          "offset": 280,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 2
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:27.892+08:00",
+          "offset": 281,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.167+08:00",
+          "offset": 282,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 276,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.284+08:00",
+          "offset": 283,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 278,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.324+08:00",
+          "offset": 341,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 277,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:38.909+08:00",
+          "offset": 531,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 276,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:39.092+08:00",
+          "offset": 532,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 546,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 278,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 603,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 277,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.188+08:00",
+          "offset": 661,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 277,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.188+08:00",
+          "offset": 662,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 278,
+          "fenced": 1
+        }
+      ],
+      "probe_partition_trace": [
+        {
+          "at_sgt": "2026-12-09T19:06:51.579+08:00",
+          "offset": 23,
+          "kind": "PARTITION_RECORD",
+          "partition": 0,
+          "leader": 3,
+          "isr": [
+            3,
+            1,
+            2
+          ],
+          "replicas": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:51.579+08:00",
+          "offset": 24,
+          "kind": "PARTITION_RECORD",
+          "partition": 1,
+          "leader": 1,
+          "isr": [
+            1,
+            2,
+            3
+          ],
+          "replicas": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:51.579+08:00",
+          "offset": 25,
+          "kind": "PARTITION_RECORD",
+          "partition": 2,
+          "leader": 2,
+          "isr": [
+            2,
+            3,
+            1
+          ],
+          "replicas": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:51.579+08:00",
+          "offset": 26,
+          "kind": "PARTITION_RECORD",
+          "partition": 3,
+          "leader": 1,
+          "isr": [
+            1,
+            2,
+            3
+          ],
+          "replicas": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:51.579+08:00",
+          "offset": 27,
+          "kind": "PARTITION_RECORD",
+          "partition": 4,
+          "leader": 2,
+          "isr": [
+            2,
+            3,
+            1
+          ],
+          "replicas": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:51.579+08:00",
+          "offset": 28,
+          "kind": "PARTITION_RECORD",
+          "partition": 5,
+          "leader": 3,
+          "isr": [
+            3,
+            1,
+            2
+          ],
+          "replicas": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:52.881+08:00",
+          "offset": 33,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": 1,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:52.881+08:00",
+          "offset": 34,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:52.881+08:00",
+          "offset": 35,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            2,
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:52.881+08:00",
+          "offset": 36,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:52.881+08:00",
+          "offset": 37,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            2,
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:06:52.881+08:00",
+          "offset": 38,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": 1,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:07.432+08:00",
+          "offset": 63,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:07.432+08:00",
+          "offset": 64,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:07.432+08:00",
+          "offset": 65,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": 1,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:07.432+08:00",
+          "offset": 66,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:07.432+08:00",
+          "offset": 67,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": 1,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:07.432+08:00",
+          "offset": 68,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:23.575+08:00",
+          "offset": 79,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:23.609+08:00",
+          "offset": 80,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:23.609+08:00",
+          "offset": 81,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:23.609+08:00",
+          "offset": 82,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:23.609+08:00",
+          "offset": 83,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:23.609+08:00",
+          "offset": 84,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 159,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 160,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 161,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 162,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 163,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 164,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 216,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 217,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 218,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 219,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 220,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:32.703+08:00",
+          "offset": 221,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.284+08:00",
+          "offset": 284,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.284+08:00",
+          "offset": 285,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.284+08:00",
+          "offset": 286,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.284+08:00",
+          "offset": 287,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.284+08:00",
+          "offset": 288,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.284+08:00",
+          "offset": 289,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.978+08:00",
+          "offset": 344,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.978+08:00",
+          "offset": 345,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:28.978+08:00",
+          "offset": 346,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:29.418+08:00",
+          "offset": 361,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            1,
+            2,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:29.418+08:00",
+          "offset": 362,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1,
+            2,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:29.418+08:00",
+          "offset": 363,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            1,
+            2,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:29.418+08:00",
+          "offset": 364,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:29.418+08:00",
+          "offset": 365,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:29.418+08:00",
+          "offset": 366,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:29.997+08:00",
+          "offset": 418,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            1,
+            3,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:29.997+08:00",
+          "offset": 419,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            1,
+            3,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:29.997+08:00",
+          "offset": 420,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            1,
+            3,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:38.909+08:00",
+          "offset": 475,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:38.909+08:00",
+          "offset": 476,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:38.909+08:00",
+          "offset": 477,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:38.909+08:00",
+          "offset": 478,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:38.909+08:00",
+          "offset": 479,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:38.909+08:00",
+          "offset": 480,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 547,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 548,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 549,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 550,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 551,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 552,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 604,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 605,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 606,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 607,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 608,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:08:46.101+08:00",
+          "offset": 609,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        }
+      ],
+      "offsets_topic_initial_partitions": [
+        {
+          "at_sgt": "2026-12-09T19:07:28.235+08:00",
+          "offset": 98,
+          "kind": "PARTITION_RECORD",
+          "partition": 0,
+          "leader": 3,
+          "isr": [
+            3,
+            1
+          ],
+          "replicas": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:28.235+08:00",
+          "offset": 99,
+          "kind": "PARTITION_RECORD",
+          "partition": 1,
+          "leader": 3,
+          "isr": [
+            3,
+            1
+          ],
+          "replicas": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:07:28.235+08:00",
+          "offset": 100,
+          "kind": "PARTITION_RECORD",
+          "partition": 2,
+          "leader": 1,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "segments_by_broker": {
+        "broker1": {
+          "dump": {
+            "bytes": 15685,
+            "sha256": "ae279708fa3f963a7c641ed5d39cf859c851a4f9b4d030217d69ca6823872217"
+          },
+          "record_count": 100,
+          "unique_keys": 100,
+          "keys_by_prefix": {
+            "healthy": 100
+          },
+          "earliest_create_time_sgt": "2026-12-09T19:06:51.615+08:00",
+          "latest_create_time_sgt": "2026-12-09T19:06:51.615+08:00",
+          "keys": [
+            "healthy-0000",
+            "healthy-0001",
+            "healthy-0002",
+            "healthy-0003",
+            "healthy-0004",
+            "healthy-0005",
+            "healthy-0006",
+            "healthy-0007",
+            "healthy-0008",
+            "healthy-0009",
+            "healthy-0010",
+            "healthy-0011",
+            "healthy-0012",
+            "healthy-0013",
+            "healthy-0014",
+            "healthy-0015",
+            "healthy-0016",
+            "healthy-0017",
+            "healthy-0018",
+            "healthy-0019",
+            "healthy-0020",
+            "healthy-0021",
+            "healthy-0022",
+            "healthy-0023",
+            "healthy-0024",
+            "healthy-0025",
+            "healthy-0026",
+            "healthy-0027",
+            "healthy-0028",
+            "healthy-0029",
+            "healthy-0030",
+            "healthy-0031",
+            "healthy-0032",
+            "healthy-0033",
+            "healthy-0034",
+            "healthy-0035",
+            "healthy-0036",
+            "healthy-0037",
+            "healthy-0038",
+            "healthy-0039",
+            "healthy-0040",
+            "healthy-0041",
+            "healthy-0042",
+            "healthy-0043",
+            "healthy-0044",
+            "healthy-0045",
+            "healthy-0046",
+            "healthy-0047",
+            "healthy-0048",
+            "healthy-0049",
+            "healthy-0050",
+            "healthy-0051",
+            "healthy-0052",
+            "healthy-0053",
+            "healthy-0054",
+            "healthy-0055",
+            "healthy-0056",
+            "healthy-0057",
+            "healthy-0058",
+            "healthy-0059",
+            "healthy-0060",
+            "healthy-0061",
+            "healthy-0062",
+            "healthy-0063",
+            "healthy-0064",
+            "healthy-0065",
+            "healthy-0066",
+            "healthy-0067",
+            "healthy-0068",
+            "healthy-0069",
+            "healthy-0070",
+            "healthy-0071",
+            "healthy-0072",
+            "healthy-0073",
+            "healthy-0074",
+            "healthy-0075",
+            "healthy-0076",
+            "healthy-0077",
+            "healthy-0078",
+            "healthy-0079",
+            "healthy-0080",
+            "healthy-0081",
+            "healthy-0082",
+            "healthy-0083",
+            "healthy-0084",
+            "healthy-0085",
+            "healthy-0086",
+            "healthy-0087",
+            "healthy-0088",
+            "healthy-0089",
+            "healthy-0090",
+            "healthy-0091",
+            "healthy-0092",
+            "healthy-0093",
+            "healthy-0094",
+            "healthy-0095",
+            "healthy-0096",
+            "healthy-0097",
+            "healthy-0098",
+            "healthy-0099"
+          ]
+        },
+        "broker2": {
+          "dump": {
+            "bytes": 15685,
+            "sha256": "ae279708fa3f963a7c641ed5d39cf859c851a4f9b4d030217d69ca6823872217"
+          },
+          "record_count": 100,
+          "unique_keys": 100,
+          "keys_by_prefix": {
+            "healthy": 100
+          },
+          "earliest_create_time_sgt": "2026-12-09T19:06:51.615+08:00",
+          "latest_create_time_sgt": "2026-12-09T19:06:51.615+08:00",
+          "keys": [
+            "healthy-0000",
+            "healthy-0001",
+            "healthy-0002",
+            "healthy-0003",
+            "healthy-0004",
+            "healthy-0005",
+            "healthy-0006",
+            "healthy-0007",
+            "healthy-0008",
+            "healthy-0009",
+            "healthy-0010",
+            "healthy-0011",
+            "healthy-0012",
+            "healthy-0013",
+            "healthy-0014",
+            "healthy-0015",
+            "healthy-0016",
+            "healthy-0017",
+            "healthy-0018",
+            "healthy-0019",
+            "healthy-0020",
+            "healthy-0021",
+            "healthy-0022",
+            "healthy-0023",
+            "healthy-0024",
+            "healthy-0025",
+            "healthy-0026",
+            "healthy-0027",
+            "healthy-0028",
+            "healthy-0029",
+            "healthy-0030",
+            "healthy-0031",
+            "healthy-0032",
+            "healthy-0033",
+            "healthy-0034",
+            "healthy-0035",
+            "healthy-0036",
+            "healthy-0037",
+            "healthy-0038",
+            "healthy-0039",
+            "healthy-0040",
+            "healthy-0041",
+            "healthy-0042",
+            "healthy-0043",
+            "healthy-0044",
+            "healthy-0045",
+            "healthy-0046",
+            "healthy-0047",
+            "healthy-0048",
+            "healthy-0049",
+            "healthy-0050",
+            "healthy-0051",
+            "healthy-0052",
+            "healthy-0053",
+            "healthy-0054",
+            "healthy-0055",
+            "healthy-0056",
+            "healthy-0057",
+            "healthy-0058",
+            "healthy-0059",
+            "healthy-0060",
+            "healthy-0061",
+            "healthy-0062",
+            "healthy-0063",
+            "healthy-0064",
+            "healthy-0065",
+            "healthy-0066",
+            "healthy-0067",
+            "healthy-0068",
+            "healthy-0069",
+            "healthy-0070",
+            "healthy-0071",
+            "healthy-0072",
+            "healthy-0073",
+            "healthy-0074",
+            "healthy-0075",
+            "healthy-0076",
+            "healthy-0077",
+            "healthy-0078",
+            "healthy-0079",
+            "healthy-0080",
+            "healthy-0081",
+            "healthy-0082",
+            "healthy-0083",
+            "healthy-0084",
+            "healthy-0085",
+            "healthy-0086",
+            "healthy-0087",
+            "healthy-0088",
+            "healthy-0089",
+            "healthy-0090",
+            "healthy-0091",
+            "healthy-0092",
+            "healthy-0093",
+            "healthy-0094",
+            "healthy-0095",
+            "healthy-0096",
+            "healthy-0097",
+            "healthy-0098",
+            "healthy-0099"
+          ]
+        },
+        "broker3": {
+          "dump": {
+            "bytes": 15685,
+            "sha256": "ae279708fa3f963a7c641ed5d39cf859c851a4f9b4d030217d69ca6823872217"
+          },
+          "record_count": 100,
+          "unique_keys": 100,
+          "keys_by_prefix": {
+            "healthy": 100
+          },
+          "earliest_create_time_sgt": "2026-12-09T19:06:51.615+08:00",
+          "latest_create_time_sgt": "2026-12-09T19:06:51.615+08:00",
+          "keys": [
+            "healthy-0000",
+            "healthy-0001",
+            "healthy-0002",
+            "healthy-0003",
+            "healthy-0004",
+            "healthy-0005",
+            "healthy-0006",
+            "healthy-0007",
+            "healthy-0008",
+            "healthy-0009",
+            "healthy-0010",
+            "healthy-0011",
+            "healthy-0012",
+            "healthy-0013",
+            "healthy-0014",
+            "healthy-0015",
+            "healthy-0016",
+            "healthy-0017",
+            "healthy-0018",
+            "healthy-0019",
+            "healthy-0020",
+            "healthy-0021",
+            "healthy-0022",
+            "healthy-0023",
+            "healthy-0024",
+            "healthy-0025",
+            "healthy-0026",
+            "healthy-0027",
+            "healthy-0028",
+            "healthy-0029",
+            "healthy-0030",
+            "healthy-0031",
+            "healthy-0032",
+            "healthy-0033",
+            "healthy-0034",
+            "healthy-0035",
+            "healthy-0036",
+            "healthy-0037",
+            "healthy-0038",
+            "healthy-0039",
+            "healthy-0040",
+            "healthy-0041",
+            "healthy-0042",
+            "healthy-0043",
+            "healthy-0044",
+            "healthy-0045",
+            "healthy-0046",
+            "healthy-0047",
+            "healthy-0048",
+            "healthy-0049",
+            "healthy-0050",
+            "healthy-0051",
+            "healthy-0052",
+            "healthy-0053",
+            "healthy-0054",
+            "healthy-0055",
+            "healthy-0056",
+            "healthy-0057",
+            "healthy-0058",
+            "healthy-0059",
+            "healthy-0060",
+            "healthy-0061",
+            "healthy-0062",
+            "healthy-0063",
+            "healthy-0064",
+            "healthy-0065",
+            "healthy-0066",
+            "healthy-0067",
+            "healthy-0068",
+            "healthy-0069",
+            "healthy-0070",
+            "healthy-0071",
+            "healthy-0072",
+            "healthy-0073",
+            "healthy-0074",
+            "healthy-0075",
+            "healthy-0076",
+            "healthy-0077",
+            "healthy-0078",
+            "healthy-0079",
+            "healthy-0080",
+            "healthy-0081",
+            "healthy-0082",
+            "healthy-0083",
+            "healthy-0084",
+            "healthy-0085",
+            "healthy-0086",
+            "healthy-0087",
+            "healthy-0088",
+            "healthy-0089",
+            "healthy-0090",
+            "healthy-0091",
+            "healthy-0092",
+            "healthy-0093",
+            "healthy-0094",
+            "healthy-0095",
+            "healthy-0096",
+            "healthy-0097",
+            "healthy-0098",
+            "healthy-0099"
+          ]
+        }
+      }
+    },
+    "repeat": {
+      "failure": "B",
+      "project": "gamestream-isolated-repeat-20261209",
+      "topic": "availability_probe_repeat_20261209",
+      "scored_evidence": "bench/isolated_kafka_2026-12-09_repeat.json",
+      "metadata_source_volume": "gamestream-isolated-repeat-20261209_broker1_data",
+      "metadata_dump": {
+        "bytes": 11750650,
+        "sha256": "c947988f7dd075e091969f511ad3ec6c274820bb89719eb2e188fc99885f6767"
+      },
+      "metadata_record_count": 25217,
+      "metadata_span_sgt": [
+        "2026-12-09T19:22:27.841+08:00",
+        "2026-12-10T21:02:57.766+08:00"
+      ],
+      "metadata_log_leader_epoch_changes": [
+        {
+          "at_sgt": "2026-12-09T19:22:27.841+08:00",
+          "base_offset": 0,
+          "metadata_log_leader_epoch": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:55.923+08:00",
+          "base_offset": 65,
+          "metadata_log_leader_epoch": 9
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:59.449+08:00",
+          "base_offset": 71,
+          "metadata_log_leader_epoch": 11
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:02.557+08:00",
+          "base_offset": 75,
+          "metadata_log_leader_epoch": 13
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:05.760+08:00",
+          "base_offset": 133,
+          "metadata_log_leader_epoch": 15
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:09.014+08:00",
+          "base_offset": 137,
+          "metadata_log_leader_epoch": 17
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:12.247+08:00",
+          "base_offset": 141,
+          "metadata_log_leader_epoch": 19
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:15.368+08:00",
+          "base_offset": 145,
+          "metadata_log_leader_epoch": 21
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:18.511+08:00",
+          "base_offset": 149,
+          "metadata_log_leader_epoch": 23
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:21.631+08:00",
+          "base_offset": 153,
+          "metadata_log_leader_epoch": 25
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:24.946+08:00",
+          "base_offset": 157,
+          "metadata_log_leader_epoch": 27
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:28.632+08:00",
+          "base_offset": 161,
+          "metadata_log_leader_epoch": 30
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:31.725+08:00",
+          "base_offset": 165,
+          "metadata_log_leader_epoch": 32
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:35.200+08:00",
+          "base_offset": 169,
+          "metadata_log_leader_epoch": 34
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:38.916+08:00",
+          "base_offset": 173,
+          "metadata_log_leader_epoch": 36
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:42.719+08:00",
+          "base_offset": 177,
+          "metadata_log_leader_epoch": 39
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:46.182+08:00",
+          "base_offset": 181,
+          "metadata_log_leader_epoch": 41
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:02.173+08:00",
+          "base_offset": 240,
+          "metadata_log_leader_epoch": 43
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.086+08:00",
+          "base_offset": 394,
+          "metadata_log_leader_epoch": 44
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:48.197+08:00",
+          "base_offset": 782,
+          "metadata_log_leader_epoch": 45
+        },
+        {
+          "at_sgt": "2026-12-10T17:44:21.509+08:00",
+          "base_offset": 1490,
+          "metadata_log_leader_epoch": 46
+        },
+        {
+          "at_sgt": "2026-12-10T20:51:46.232+08:00",
+          "base_offset": 23879,
+          "metadata_log_leader_epoch": 48
+        }
+      ],
+      "topic_ids": {
+        "availability_probe_repeat_20261209": "7GFQWOKpTx6miT8A6PDtTA",
+        "__consumer_offsets": "9DLe4wJRSMaStFIfiOw2YA"
+      },
+      "cluster_events": [
+        {
+          "at_sgt": "2026-12-09T19:22:27.841+08:00",
+          "offset": 0,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:27.916+08:00",
+          "offset": 5,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 5,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:27.916+08:00",
+          "offset": 6,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:27.916+08:00",
+          "offset": 7,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 7,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:28.017+08:00",
+          "offset": 8,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 8,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:28.083+08:00",
+          "offset": 9,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 5,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:28.083+08:00",
+          "offset": 10,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 2
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:28.083+08:00",
+          "offset": 11,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 3
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:28.131+08:00",
+          "offset": 12,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 7,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:28.131+08:00",
+          "offset": 13,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 8,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:31.521+08:00",
+          "offset": 21,
+          "type": "TOPIC_RECORD",
+          "name": "availability_probe_repeat_20261209"
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:32.080+08:00",
+          "offset": 30,
+          "type": "PRODUCER_IDS_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 8,
+          "nextProducerId": 1000
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:32.828+08:00",
+          "offset": 32,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 8,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:40.173+08:00",
+          "offset": 54,
+          "type": "PRODUCER_IDS_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 5,
+          "nextProducerId": 2000
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:40.832+08:00",
+          "offset": 56,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 7,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:55.923+08:00",
+          "offset": 65,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:55.975+08:00",
+          "offset": 66,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 2
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:56.040+08:00",
+          "offset": 67,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 3
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:59.449+08:00",
+          "offset": 71,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:02.557+08:00",
+          "offset": 75,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:02.593+08:00",
+          "offset": 76,
+          "type": "TOPIC_RECORD",
+          "name": "__consumer_offsets"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:05.760+08:00",
+          "offset": 133,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:09.014+08:00",
+          "offset": 137,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:12.247+08:00",
+          "offset": 141,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:15.368+08:00",
+          "offset": 145,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:18.511+08:00",
+          "offset": 149,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:21.631+08:00",
+          "offset": 153,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:24.946+08:00",
+          "offset": 157,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:28.632+08:00",
+          "offset": 161,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:31.725+08:00",
+          "offset": 165,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:35.200+08:00",
+          "offset": 169,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:38.916+08:00",
+          "offset": 173,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:42.719+08:00",
+          "offset": 177,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:46.182+08:00",
+          "offset": 181,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:46.988+08:00",
+          "offset": 183,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 5,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:02.173+08:00",
+          "offset": 240,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:02.277+08:00",
+          "offset": 241,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:02.277+08:00",
+          "offset": 242,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 3
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:02.332+08:00",
+          "offset": 243,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 2
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:14.868+08:00",
+          "offset": 269,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 269,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:14.868+08:00",
+          "offset": 270,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 7,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:14.868+08:00",
+          "offset": 271,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 5,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:14.909+08:00",
+          "offset": 272,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 269,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:14.909+08:00",
+          "offset": 273,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 273,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.044+08:00",
+          "offset": 274,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 274,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.093+08:00",
+          "offset": 275,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 273,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.141+08:00",
+          "offset": 332,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 274,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.305+08:00",
+          "offset": 334,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 274,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.305+08:00",
+          "offset": 335,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 269,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.305+08:00",
+          "offset": 336,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 273,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.390+08:00",
+          "offset": 393,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 273,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.086+08:00",
+          "offset": 394,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.266+08:00",
+          "offset": 395,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 395,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.299+08:00",
+          "offset": 396,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 396,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.299+08:00",
+          "offset": 397,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 397,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.299+08:00",
+          "offset": 398,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.354+08:00",
+          "offset": 399,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 3
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.354+08:00",
+          "offset": 400,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 2
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.563+08:00",
+          "offset": 401,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 396,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.672+08:00",
+          "offset": 458,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 397,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.711+08:00",
+          "offset": 459,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 395,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 664,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 397,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 665,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 396,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 722,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 395,
+          "inControlledShutdown": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.813+08:00",
+          "offset": 779,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 395,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.813+08:00",
+          "offset": 780,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 396,
+          "fenced": 1
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:48.197+08:00",
+          "offset": 782,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:48.366+08:00",
+          "offset": 783,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 783,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:48.402+08:00",
+          "offset": 784,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 784,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:48.402+08:00",
+          "offset": 785,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 3
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:48.402+08:00",
+          "offset": 786,
+          "type": "REGISTER_BROKER_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 786,
+          "fenced": true,
+          "inControlledShutdown": false
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:48.549+08:00",
+          "offset": 787,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 1
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:48.549+08:00",
+          "offset": 788,
+          "type": "REGISTER_CONTROLLER_RECORD",
+          "controllerId": 2
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:49.068+08:00",
+          "offset": 790,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 3,
+          "brokerEpoch": 786,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:49.765+08:00",
+          "offset": 792,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 2,
+          "brokerEpoch": 783,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:49.827+08:00",
+          "offset": 849,
+          "type": "BROKER_REGISTRATION_CHANGE_RECORD",
+          "brokerId": 1,
+          "brokerEpoch": 784,
+          "fenced": -1
+        },
+        {
+          "at_sgt": "2026-12-10T17:44:21.509+08:00",
+          "offset": 1490,
+          "type": "RAFT_LEADER_CHANGE"
+        },
+        {
+          "at_sgt": "2026-12-10T20:51:46.232+08:00",
+          "offset": 23879,
+          "type": "RAFT_LEADER_CHANGE"
+        }
+      ],
+      "probe_partition_trace": [
+        {
+          "at_sgt": "2026-12-09T19:22:31.521+08:00",
+          "offset": 23,
+          "kind": "PARTITION_RECORD",
+          "partition": 0,
+          "leader": 3,
+          "isr": [
+            3,
+            1,
+            2
+          ],
+          "replicas": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:31.521+08:00",
+          "offset": 24,
+          "kind": "PARTITION_RECORD",
+          "partition": 1,
+          "leader": 1,
+          "isr": [
+            1,
+            2,
+            3
+          ],
+          "replicas": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:31.521+08:00",
+          "offset": 25,
+          "kind": "PARTITION_RECORD",
+          "partition": 2,
+          "leader": 2,
+          "isr": [
+            2,
+            3,
+            1
+          ],
+          "replicas": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:31.521+08:00",
+          "offset": 26,
+          "kind": "PARTITION_RECORD",
+          "partition": 3,
+          "leader": 3,
+          "isr": [
+            3,
+            2,
+            1
+          ],
+          "replicas": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:31.521+08:00",
+          "offset": 27,
+          "kind": "PARTITION_RECORD",
+          "partition": 4,
+          "leader": 2,
+          "isr": [
+            2,
+            1,
+            3
+          ],
+          "replicas": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:31.521+08:00",
+          "offset": 28,
+          "kind": "PARTITION_RECORD",
+          "partition": 5,
+          "leader": 1,
+          "isr": [
+            1,
+            3,
+            2
+          ],
+          "replicas": [
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:32.828+08:00",
+          "offset": 33,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": 1,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:32.828+08:00",
+          "offset": 34,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:32.828+08:00",
+          "offset": 35,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            2,
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:32.828+08:00",
+          "offset": 36,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": 2,
+          "isr": [
+            2,
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:32.828+08:00",
+          "offset": 37,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            2,
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:32.828+08:00",
+          "offset": 38,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:40.832+08:00",
+          "offset": 57,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:40.832+08:00",
+          "offset": 58,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:40.832+08:00",
+          "offset": 59,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": 1,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:40.832+08:00",
+          "offset": 60,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": 1,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:40.832+08:00",
+          "offset": 61,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": 1,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:22:40.832+08:00",
+          "offset": 62,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:46.988+08:00",
+          "offset": 184,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:46.988+08:00",
+          "offset": 185,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:46.988+08:00",
+          "offset": 186,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:46.988+08:00",
+          "offset": 187,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:46.988+08:00",
+          "offset": 188,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:46.988+08:00",
+          "offset": 189,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.093+08:00",
+          "offset": 276,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.093+08:00",
+          "offset": 277,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.093+08:00",
+          "offset": 278,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.093+08:00",
+          "offset": 279,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.093+08:00",
+          "offset": 280,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.093+08:00",
+          "offset": 281,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.305+08:00",
+          "offset": 337,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.305+08:00",
+          "offset": 338,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.305+08:00",
+          "offset": 339,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.305+08:00",
+          "offset": 340,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.305+08:00",
+          "offset": 341,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:25:15.305+08:00",
+          "offset": 342,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.563+08:00",
+          "offset": 402,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.563+08:00",
+          "offset": 403,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.563+08:00",
+          "offset": 404,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.563+08:00",
+          "offset": 405,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.563+08:00",
+          "offset": 406,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.563+08:00",
+          "offset": 407,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.779+08:00",
+          "offset": 461,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.821+08:00",
+          "offset": 462,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.821+08:00",
+          "offset": 463,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.821+08:00",
+          "offset": 464,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.821+08:00",
+          "offset": 465,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:07.821+08:00",
+          "offset": 466,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:08.291+08:00",
+          "offset": 517,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            1,
+            3,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:08.328+08:00",
+          "offset": 518,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            1,
+            3,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:08.328+08:00",
+          "offset": 519,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            1,
+            3,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:08.328+08:00",
+          "offset": 520,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1,
+            3,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:08.328+08:00",
+          "offset": 521,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            1,
+            3,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:08.328+08:00",
+          "offset": 522,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            1,
+            3,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 608,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 609,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 610,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 611,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 612,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 613,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            1,
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 666,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 667,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 668,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 669,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 670,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 671,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": 2,
+          "isr": [
+            2
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 723,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 724,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 725,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 726,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 727,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-09T19:26:25.721+08:00",
+          "offset": 728,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": -1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:49.765+08:00",
+          "offset": 793,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": 2,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:49.765+08:00",
+          "offset": 794,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": 2,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:49.765+08:00",
+          "offset": 795,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": 2,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:49.765+08:00",
+          "offset": 796,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": 2,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:49.765+08:00",
+          "offset": 797,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": 2,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:49.765+08:00",
+          "offset": 798,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": 2,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:50.535+08:00",
+          "offset": 852,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            2,
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:50.994+08:00",
+          "offset": 861,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": null,
+          "isr": [
+            2,
+            1,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:51.038+08:00",
+          "offset": 862,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            2,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:51.038+08:00",
+          "offset": 863,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            2,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:51.038+08:00",
+          "offset": 864,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            2,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:51.038+08:00",
+          "offset": 865,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            2,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:51.038+08:00",
+          "offset": 866,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            2,
+            3
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:51.599+08:00",
+          "offset": 919,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 2,
+          "leader": null,
+          "isr": [
+            2,
+            3,
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:51.599+08:00",
+          "offset": 920,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": null,
+          "isr": [
+            2,
+            3,
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:51.599+08:00",
+          "offset": 921,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": null,
+          "isr": [
+            2,
+            3,
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:51.599+08:00",
+          "offset": 922,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 4,
+          "leader": null,
+          "isr": [
+            2,
+            3,
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:39:51.599+08:00",
+          "offset": 923,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": null,
+          "isr": [
+            2,
+            3,
+            1
+          ],
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:49:21.572+08:00",
+          "offset": 2092,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 3,
+          "leader": 3,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:49:21.572+08:00",
+          "offset": 2100,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 0,
+          "leader": 3,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:49:21.572+08:00",
+          "offset": 2106,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 5,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        },
+        {
+          "at_sgt": "2026-12-10T17:49:21.572+08:00",
+          "offset": 2122,
+          "kind": "PARTITION_CHANGE_RECORD",
+          "partition": 1,
+          "leader": 1,
+          "isr": null,
+          "replicas": null
+        }
+      ],
+      "offsets_topic_initial_partitions": [
+        {
+          "at_sgt": "2026-12-09T19:23:02.593+08:00",
+          "offset": 80,
+          "kind": "PARTITION_RECORD",
+          "partition": 0,
+          "leader": 1,
+          "isr": [
+            1
+          ],
+          "replicas": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:02.593+08:00",
+          "offset": 81,
+          "kind": "PARTITION_RECORD",
+          "partition": 1,
+          "leader": 1,
+          "isr": [
+            1
+          ],
+          "replicas": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "at_sgt": "2026-12-09T19:23:02.593+08:00",
+          "offset": 82,
+          "kind": "PARTITION_RECORD",
+          "partition": 2,
+          "leader": 1,
+          "isr": [
+            1
+          ],
+          "replicas": [
+            3,
+            1,
+            2
+          ]
+        }
+      ],
+      "segments_by_broker": {
+        "broker1": {
+          "dump": {
+            "bytes": 31060,
+            "sha256": "434e9dc34d91d1b1cbf7dbd77f2b3f919d87a300948085adac72077f5737ab6f"
+          },
+          "record_count": 200,
+          "unique_keys": 200,
+          "keys_by_prefix": {
+            "healthy": 100,
+            "one-down": 100
+          },
+          "earliest_create_time_sgt": "2026-12-09T19:22:31.561+08:00",
+          "latest_create_time_sgt": "2026-12-09T19:22:39.144+08:00",
+          "keys": [
+            "healthy-0000",
+            "healthy-0001",
+            "healthy-0002",
+            "healthy-0003",
+            "healthy-0004",
+            "healthy-0005",
+            "healthy-0006",
+            "healthy-0007",
+            "healthy-0008",
+            "healthy-0009",
+            "healthy-0010",
+            "healthy-0011",
+            "healthy-0012",
+            "healthy-0013",
+            "healthy-0014",
+            "healthy-0015",
+            "healthy-0016",
+            "healthy-0017",
+            "healthy-0018",
+            "healthy-0019",
+            "healthy-0020",
+            "healthy-0021",
+            "healthy-0022",
+            "healthy-0023",
+            "healthy-0024",
+            "healthy-0025",
+            "healthy-0026",
+            "healthy-0027",
+            "healthy-0028",
+            "healthy-0029",
+            "healthy-0030",
+            "healthy-0031",
+            "healthy-0032",
+            "healthy-0033",
+            "healthy-0034",
+            "healthy-0035",
+            "healthy-0036",
+            "healthy-0037",
+            "healthy-0038",
+            "healthy-0039",
+            "healthy-0040",
+            "healthy-0041",
+            "healthy-0042",
+            "healthy-0043",
+            "healthy-0044",
+            "healthy-0045",
+            "healthy-0046",
+            "healthy-0047",
+            "healthy-0048",
+            "healthy-0049",
+            "healthy-0050",
+            "healthy-0051",
+            "healthy-0052",
+            "healthy-0053",
+            "healthy-0054",
+            "healthy-0055",
+            "healthy-0056",
+            "healthy-0057",
+            "healthy-0058",
+            "healthy-0059",
+            "healthy-0060",
+            "healthy-0061",
+            "healthy-0062",
+            "healthy-0063",
+            "healthy-0064",
+            "healthy-0065",
+            "healthy-0066",
+            "healthy-0067",
+            "healthy-0068",
+            "healthy-0069",
+            "healthy-0070",
+            "healthy-0071",
+            "healthy-0072",
+            "healthy-0073",
+            "healthy-0074",
+            "healthy-0075",
+            "healthy-0076",
+            "healthy-0077",
+            "healthy-0078",
+            "healthy-0079",
+            "healthy-0080",
+            "healthy-0081",
+            "healthy-0082",
+            "healthy-0083",
+            "healthy-0084",
+            "healthy-0085",
+            "healthy-0086",
+            "healthy-0087",
+            "healthy-0088",
+            "healthy-0089",
+            "healthy-0090",
+            "healthy-0091",
+            "healthy-0092",
+            "healthy-0093",
+            "healthy-0094",
+            "healthy-0095",
+            "healthy-0096",
+            "healthy-0097",
+            "healthy-0098",
+            "healthy-0099",
+            "one-down-0000",
+            "one-down-0001",
+            "one-down-0002",
+            "one-down-0003",
+            "one-down-0004",
+            "one-down-0005",
+            "one-down-0006",
+            "one-down-0007",
+            "one-down-0008",
+            "one-down-0009",
+            "one-down-0010",
+            "one-down-0011",
+            "one-down-0012",
+            "one-down-0013",
+            "one-down-0014",
+            "one-down-0015",
+            "one-down-0016",
+            "one-down-0017",
+            "one-down-0018",
+            "one-down-0019",
+            "one-down-0020",
+            "one-down-0021",
+            "one-down-0022",
+            "one-down-0023",
+            "one-down-0024",
+            "one-down-0025",
+            "one-down-0026",
+            "one-down-0027",
+            "one-down-0028",
+            "one-down-0029",
+            "one-down-0030",
+            "one-down-0031",
+            "one-down-0032",
+            "one-down-0033",
+            "one-down-0034",
+            "one-down-0035",
+            "one-down-0036",
+            "one-down-0037",
+            "one-down-0038",
+            "one-down-0039",
+            "one-down-0040",
+            "one-down-0041",
+            "one-down-0042",
+            "one-down-0043",
+            "one-down-0044",
+            "one-down-0045",
+            "one-down-0046",
+            "one-down-0047",
+            "one-down-0048",
+            "one-down-0049",
+            "one-down-0050",
+            "one-down-0051",
+            "one-down-0052",
+            "one-down-0053",
+            "one-down-0054",
+            "one-down-0055",
+            "one-down-0056",
+            "one-down-0057",
+            "one-down-0058",
+            "one-down-0059",
+            "one-down-0060",
+            "one-down-0061",
+            "one-down-0062",
+            "one-down-0063",
+            "one-down-0064",
+            "one-down-0065",
+            "one-down-0066",
+            "one-down-0067",
+            "one-down-0068",
+            "one-down-0069",
+            "one-down-0070",
+            "one-down-0071",
+            "one-down-0072",
+            "one-down-0073",
+            "one-down-0074",
+            "one-down-0075",
+            "one-down-0076",
+            "one-down-0077",
+            "one-down-0078",
+            "one-down-0079",
+            "one-down-0080",
+            "one-down-0081",
+            "one-down-0082",
+            "one-down-0083",
+            "one-down-0084",
+            "one-down-0085",
+            "one-down-0086",
+            "one-down-0087",
+            "one-down-0088",
+            "one-down-0089",
+            "one-down-0090",
+            "one-down-0091",
+            "one-down-0092",
+            "one-down-0093",
+            "one-down-0094",
+            "one-down-0095",
+            "one-down-0096",
+            "one-down-0097",
+            "one-down-0098",
+            "one-down-0099"
+          ]
+        },
+        "broker2": {
+          "dump": {
+            "bytes": 31060,
+            "sha256": "434e9dc34d91d1b1cbf7dbd77f2b3f919d87a300948085adac72077f5737ab6f"
+          },
+          "record_count": 200,
+          "unique_keys": 200,
+          "keys_by_prefix": {
+            "healthy": 100,
+            "one-down": 100
+          },
+          "earliest_create_time_sgt": "2026-12-09T19:22:31.561+08:00",
+          "latest_create_time_sgt": "2026-12-09T19:22:39.144+08:00",
+          "keys": [
+            "healthy-0000",
+            "healthy-0001",
+            "healthy-0002",
+            "healthy-0003",
+            "healthy-0004",
+            "healthy-0005",
+            "healthy-0006",
+            "healthy-0007",
+            "healthy-0008",
+            "healthy-0009",
+            "healthy-0010",
+            "healthy-0011",
+            "healthy-0012",
+            "healthy-0013",
+            "healthy-0014",
+            "healthy-0015",
+            "healthy-0016",
+            "healthy-0017",
+            "healthy-0018",
+            "healthy-0019",
+            "healthy-0020",
+            "healthy-0021",
+            "healthy-0022",
+            "healthy-0023",
+            "healthy-0024",
+            "healthy-0025",
+            "healthy-0026",
+            "healthy-0027",
+            "healthy-0028",
+            "healthy-0029",
+            "healthy-0030",
+            "healthy-0031",
+            "healthy-0032",
+            "healthy-0033",
+            "healthy-0034",
+            "healthy-0035",
+            "healthy-0036",
+            "healthy-0037",
+            "healthy-0038",
+            "healthy-0039",
+            "healthy-0040",
+            "healthy-0041",
+            "healthy-0042",
+            "healthy-0043",
+            "healthy-0044",
+            "healthy-0045",
+            "healthy-0046",
+            "healthy-0047",
+            "healthy-0048",
+            "healthy-0049",
+            "healthy-0050",
+            "healthy-0051",
+            "healthy-0052",
+            "healthy-0053",
+            "healthy-0054",
+            "healthy-0055",
+            "healthy-0056",
+            "healthy-0057",
+            "healthy-0058",
+            "healthy-0059",
+            "healthy-0060",
+            "healthy-0061",
+            "healthy-0062",
+            "healthy-0063",
+            "healthy-0064",
+            "healthy-0065",
+            "healthy-0066",
+            "healthy-0067",
+            "healthy-0068",
+            "healthy-0069",
+            "healthy-0070",
+            "healthy-0071",
+            "healthy-0072",
+            "healthy-0073",
+            "healthy-0074",
+            "healthy-0075",
+            "healthy-0076",
+            "healthy-0077",
+            "healthy-0078",
+            "healthy-0079",
+            "healthy-0080",
+            "healthy-0081",
+            "healthy-0082",
+            "healthy-0083",
+            "healthy-0084",
+            "healthy-0085",
+            "healthy-0086",
+            "healthy-0087",
+            "healthy-0088",
+            "healthy-0089",
+            "healthy-0090",
+            "healthy-0091",
+            "healthy-0092",
+            "healthy-0093",
+            "healthy-0094",
+            "healthy-0095",
+            "healthy-0096",
+            "healthy-0097",
+            "healthy-0098",
+            "healthy-0099",
+            "one-down-0000",
+            "one-down-0001",
+            "one-down-0002",
+            "one-down-0003",
+            "one-down-0004",
+            "one-down-0005",
+            "one-down-0006",
+            "one-down-0007",
+            "one-down-0008",
+            "one-down-0009",
+            "one-down-0010",
+            "one-down-0011",
+            "one-down-0012",
+            "one-down-0013",
+            "one-down-0014",
+            "one-down-0015",
+            "one-down-0016",
+            "one-down-0017",
+            "one-down-0018",
+            "one-down-0019",
+            "one-down-0020",
+            "one-down-0021",
+            "one-down-0022",
+            "one-down-0023",
+            "one-down-0024",
+            "one-down-0025",
+            "one-down-0026",
+            "one-down-0027",
+            "one-down-0028",
+            "one-down-0029",
+            "one-down-0030",
+            "one-down-0031",
+            "one-down-0032",
+            "one-down-0033",
+            "one-down-0034",
+            "one-down-0035",
+            "one-down-0036",
+            "one-down-0037",
+            "one-down-0038",
+            "one-down-0039",
+            "one-down-0040",
+            "one-down-0041",
+            "one-down-0042",
+            "one-down-0043",
+            "one-down-0044",
+            "one-down-0045",
+            "one-down-0046",
+            "one-down-0047",
+            "one-down-0048",
+            "one-down-0049",
+            "one-down-0050",
+            "one-down-0051",
+            "one-down-0052",
+            "one-down-0053",
+            "one-down-0054",
+            "one-down-0055",
+            "one-down-0056",
+            "one-down-0057",
+            "one-down-0058",
+            "one-down-0059",
+            "one-down-0060",
+            "one-down-0061",
+            "one-down-0062",
+            "one-down-0063",
+            "one-down-0064",
+            "one-down-0065",
+            "one-down-0066",
+            "one-down-0067",
+            "one-down-0068",
+            "one-down-0069",
+            "one-down-0070",
+            "one-down-0071",
+            "one-down-0072",
+            "one-down-0073",
+            "one-down-0074",
+            "one-down-0075",
+            "one-down-0076",
+            "one-down-0077",
+            "one-down-0078",
+            "one-down-0079",
+            "one-down-0080",
+            "one-down-0081",
+            "one-down-0082",
+            "one-down-0083",
+            "one-down-0084",
+            "one-down-0085",
+            "one-down-0086",
+            "one-down-0087",
+            "one-down-0088",
+            "one-down-0089",
+            "one-down-0090",
+            "one-down-0091",
+            "one-down-0092",
+            "one-down-0093",
+            "one-down-0094",
+            "one-down-0095",
+            "one-down-0096",
+            "one-down-0097",
+            "one-down-0098",
+            "one-down-0099"
+          ]
+        },
+        "broker3": {
+          "dump": {
+            "bytes": 31060,
+            "sha256": "434e9dc34d91d1b1cbf7dbd77f2b3f919d87a300948085adac72077f5737ab6f"
+          },
+          "record_count": 200,
+          "unique_keys": 200,
+          "keys_by_prefix": {
+            "healthy": 100,
+            "one-down": 100
+          },
+          "earliest_create_time_sgt": "2026-12-09T19:22:31.561+08:00",
+          "latest_create_time_sgt": "2026-12-09T19:22:39.144+08:00",
+          "keys": [
+            "healthy-0000",
+            "healthy-0001",
+            "healthy-0002",
+            "healthy-0003",
+            "healthy-0004",
+            "healthy-0005",
+            "healthy-0006",
+            "healthy-0007",
+            "healthy-0008",
+            "healthy-0009",
+            "healthy-0010",
+            "healthy-0011",
+            "healthy-0012",
+            "healthy-0013",
+            "healthy-0014",
+            "healthy-0015",
+            "healthy-0016",
+            "healthy-0017",
+            "healthy-0018",
+            "healthy-0019",
+            "healthy-0020",
+            "healthy-0021",
+            "healthy-0022",
+            "healthy-0023",
+            "healthy-0024",
+            "healthy-0025",
+            "healthy-0026",
+            "healthy-0027",
+            "healthy-0028",
+            "healthy-0029",
+            "healthy-0030",
+            "healthy-0031",
+            "healthy-0032",
+            "healthy-0033",
+            "healthy-0034",
+            "healthy-0035",
+            "healthy-0036",
+            "healthy-0037",
+            "healthy-0038",
+            "healthy-0039",
+            "healthy-0040",
+            "healthy-0041",
+            "healthy-0042",
+            "healthy-0043",
+            "healthy-0044",
+            "healthy-0045",
+            "healthy-0046",
+            "healthy-0047",
+            "healthy-0048",
+            "healthy-0049",
+            "healthy-0050",
+            "healthy-0051",
+            "healthy-0052",
+            "healthy-0053",
+            "healthy-0054",
+            "healthy-0055",
+            "healthy-0056",
+            "healthy-0057",
+            "healthy-0058",
+            "healthy-0059",
+            "healthy-0060",
+            "healthy-0061",
+            "healthy-0062",
+            "healthy-0063",
+            "healthy-0064",
+            "healthy-0065",
+            "healthy-0066",
+            "healthy-0067",
+            "healthy-0068",
+            "healthy-0069",
+            "healthy-0070",
+            "healthy-0071",
+            "healthy-0072",
+            "healthy-0073",
+            "healthy-0074",
+            "healthy-0075",
+            "healthy-0076",
+            "healthy-0077",
+            "healthy-0078",
+            "healthy-0079",
+            "healthy-0080",
+            "healthy-0081",
+            "healthy-0082",
+            "healthy-0083",
+            "healthy-0084",
+            "healthy-0085",
+            "healthy-0086",
+            "healthy-0087",
+            "healthy-0088",
+            "healthy-0089",
+            "healthy-0090",
+            "healthy-0091",
+            "healthy-0092",
+            "healthy-0093",
+            "healthy-0094",
+            "healthy-0095",
+            "healthy-0096",
+            "healthy-0097",
+            "healthy-0098",
+            "healthy-0099",
+            "one-down-0000",
+            "one-down-0001",
+            "one-down-0002",
+            "one-down-0003",
+            "one-down-0004",
+            "one-down-0005",
+            "one-down-0006",
+            "one-down-0007",
+            "one-down-0008",
+            "one-down-0009",
+            "one-down-0010",
+            "one-down-0011",
+            "one-down-0012",
+            "one-down-0013",
+            "one-down-0014",
+            "one-down-0015",
+            "one-down-0016",
+            "one-down-0017",
+            "one-down-0018",
+            "one-down-0019",
+            "one-down-0020",
+            "one-down-0021",
+            "one-down-0022",
+            "one-down-0023",
+            "one-down-0024",
+            "one-down-0025",
+            "one-down-0026",
+            "one-down-0027",
+            "one-down-0028",
+            "one-down-0029",
+            "one-down-0030",
+            "one-down-0031",
+            "one-down-0032",
+            "one-down-0033",
+            "one-down-0034",
+            "one-down-0035",
+            "one-down-0036",
+            "one-down-0037",
+            "one-down-0038",
+            "one-down-0039",
+            "one-down-0040",
+            "one-down-0041",
+            "one-down-0042",
+            "one-down-0043",
+            "one-down-0044",
+            "one-down-0045",
+            "one-down-0046",
+            "one-down-0047",
+            "one-down-0048",
+            "one-down-0049",
+            "one-down-0050",
+            "one-down-0051",
+            "one-down-0052",
+            "one-down-0053",
+            "one-down-0054",
+            "one-down-0055",
+            "one-down-0056",
+            "one-down-0057",
+            "one-down-0058",
+            "one-down-0059",
+            "one-down-0060",
+            "one-down-0061",
+            "one-down-0062",
+            "one-down-0063",
+            "one-down-0064",
+            "one-down-0065",
+            "one-down-0066",
+            "one-down-0067",
+            "one-down-0068",
+            "one-down-0069",
+            "one-down-0070",
+            "one-down-0071",
+            "one-down-0072",
+            "one-down-0073",
+            "one-down-0074",
+            "one-down-0075",
+            "one-down-0076",
+            "one-down-0077",
+            "one-down-0078",
+            "one-down-0079",
+            "one-down-0080",
+            "one-down-0081",
+            "one-down-0082",
+            "one-down-0083",
+            "one-down-0084",
+            "one-down-0085",
+            "one-down-0086",
+            "one-down-0087",
+            "one-down-0088",
+            "one-down-0089",
+            "one-down-0090",
+            "one-down-0091",
+            "one-down-0092",
+            "one-down-0093",
+            "one-down-0094",
+            "one-down-0095",
+            "one-down-0096",
+            "one-down-0097",
+            "one-down-0098",
+            "one-down-0099"
+          ]
+        }
+      }
+    }
+  },
+  "free_kib_after": 11290632,
+  "raw_dump_dir": "/private/tmp/claude-501/-Users-manirudh-Desktop-Projects/f30e6ff6-2408-4ab8-b17a-3f631ce9057e/scratchpad/p03_gamestream/raw"
+}
