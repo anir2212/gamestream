@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install locked test and Spark dependencies
+        run: uv sync --locked --extra test --extra spark
+      - name: Ruff
+        run: make lint
+      - name: Unit and local-Spark tests
+        # No Kafka, MinIO, Trino, ClickHouse or Compose service starts here.
+        run: make test
