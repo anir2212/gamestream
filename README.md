@@ -47,6 +47,8 @@ make test
 make lint
 ```
 
+The `Tests` GitHub workflow runs the same `make lint` and `make test` (with the test and Spark extras, Java 17, no Docker services) on every pull request and push to `main`.
+
 For the small Kafka/registry smoke, use `make up-small`, `make topic-small`, `make smoke`, then `make down-small`. For the staged lakehouse path:
 
 ```sh
