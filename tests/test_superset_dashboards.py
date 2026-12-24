@@ -13,6 +13,8 @@ from scripts.superset_dashboards import (
     chart_query,
     dashboard_metadata,
     date_filter,
+    export_chart_uuids,
+    export_problems,
     layout,
     summarize,
 )
@@ -105,3 +107,52 @@ def test_dashboards_match_the_specification():
             assert chart.sql.lstrip().upper().startswith("SELECT")
             assert chart.time_column in chart.sql or chart.sql.startswith("SELECT *")
             assert not chart.groupby or chart.viz == TABLE
+
+
+def _zip(files: dict[str, str]) -> bytes:
+    import io
+    import zipfile
+
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as zf:
+        for name, text in files.items():
+            zf.writestr(name, text)
+    return buffer.getvalue()
+
+
+def test_layout_carries_chart_uuids_when_given():
+    position = layout("Demo", [(1, "a"), (2, "b")], {1: "u-1", 2: "u-2"})
+    assert position["CHART-1"]["meta"]["uuid"] == "u-1"
+    assert "uuid" not in layout("Demo", [(1, "a")])["CHART-1"]["meta"]
+
+
+def test_chart_uuids_read_from_a_chart_export():
+    archive = _zip({"chart_export/charts/Events_per_minute_12.yaml": "slice_name: x\nuuid: abc-1\n",
+                    "chart_export/charts/DAU_WAU_and_MAU_7.yaml": "uuid: 'def-2'\n",
+                    "chart_export/datasets/db/x.yaml": "uuid: not-a-chart\n"})
+    assert export_chart_uuids(archive) == {12: "abc-1", 7: "def-2"}
+
+
+def test_23_october_export_lists_each_chart_twice_and_without_uuid():
+    from pathlib import Path
+
+    archive = (Path(__file__).resolve().parents[1]
+               / "superset/exports/gamestream_dashboards_2026-10-23.zip").read_bytes()
+    problems = export_problems(archive)
+    assert len(problems) == 4  # both dashboards: entries without uuid, and duplicates
+
+
+def test_export_with_one_uuid_entry_per_chart_is_accepted():
+    position = layout("Demo", [(1, "a"), (2, "b")], {1: "u-1", 2: "u-2"})
+    lines = ["position:"]
+    for key, value in position.items():
+        if key.startswith("CHART-"):
+            lines += [f"  {key}:", "    type: CHART", "    meta:",
+                      f"      chartId: {value['meta']['chartId']}",
+                      f"      uuid: {value['meta']['uuid']}"]
+    text = "dashboard_title: Demo\n" + "\n".join(lines) + "\nmetadata:\n  x: 1\n"
+    assert export_problems(_zip({"e/dashboards/Demo_1.yaml": text})) == []
+    duplicated = text.replace(
+        "metadata:", "  CHART-X:\n    meta:\n      chartId: 1\n      uuid: u-9\nmetadata:")
+    assert export_problems(_zip({"e/dashboards/Demo_1.yaml": duplicated})) == [
+        "e/dashboards/Demo_1.yaml: a chart is listed more than once"]

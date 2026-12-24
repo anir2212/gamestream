@@ -1,0 +1,522 @@
+{
+  "what": "P03 fresh Superset re-import of the 23 October dashboard export",
+  "protocol": "docs/SUPERSET_REIMPORT_PROTOCOL.md",
+  "label": "first",
+  "project_commit": "bde581a2bbbe3ddb5d3d290c2117fedc3883cfbe",
+  "tracked_tree_clean": true,
+  "started_utc": "2026-12-24T10:41:01+00:00",
+  "free_gib_start": 59.44,
+  "zip": "gamestream_dashboards_2026-10-23.zip",
+  "zip_bytes": 32741,
+  "source_note": "Read before the run in the built image: Superset 4.1.2's dashboard importer (commands/dashboard/importers/v1/utils.py, update_id_refs) remaps native filter targets and scope.excluded to new IDs but leaves chartsInScope as exported. F2 compares chartsInScope with the charts actually on each imported dashboard.",
+  "before_import": {
+    "dashboards": 0,
+    "charts": 0,
+    "datasets": 0,
+    "databases": 0
+  },
+  "import": {
+    "status": 200,
+    "body": "{\"message\":\"OK\"}\n"
+  },
+  "after_import": {
+    "counts": {
+      "dashboards": 2,
+      "charts": 7,
+      "datasets": 7,
+      "databases": 2
+    },
+    "dashboards": {
+      "GameStream product analytics (Trino)": 2,
+      "GameStream live operations (ClickHouse)": 1
+    },
+    "charts": {
+      "DAU, WAU and MAU": 7,
+      "Game leaderboard by purchases": 6,
+      "D1 and D7 retention": 5,
+      "Purchase funnel by day": 4,
+      "Purchase rate per minute": 3,
+      "Active users per minute": 2,
+      "Events per minute": 1
+    }
+  },
+  "filters": {
+    "GameStream product analytics (Trino)": [
+      {
+        "id": "NATIVE_FILTER-gamestream-date-2",
+        "name": "Event date",
+        "filterType": "filter_time",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {}
+        ],
+        "controlValues": {
+          "enableEmptyFilter": false
+        },
+        "defaultDataMask": {
+          "extraFormData": {
+            "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00"
+          },
+          "filterState": {
+            "value": "2026-01-01T00:00:00 : 2026-02-04T00:00:00"
+          },
+          "ownState": {}
+        },
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": []
+        },
+        "chartsInScope": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "tabsInScope": [],
+        "description": "Event date range; the end date is exclusive."
+      }
+    ],
+    "GameStream live operations (ClickHouse)": [
+      {
+        "id": "NATIVE_FILTER-gamestream-date-1",
+        "name": "Event date",
+        "filterType": "filter_time",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {}
+        ],
+        "controlValues": {
+          "enableEmptyFilter": false
+        },
+        "defaultDataMask": {
+          "extraFormData": {
+            "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00"
+          },
+          "filterState": {
+            "value": "2026-01-01T00:00:00 : 2026-02-04T00:00:00"
+          },
+          "ownState": {}
+        },
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": []
+        },
+        "chartsInScope": [
+          1,
+          2,
+          3
+        ],
+        "tabsInScope": [],
+        "description": "Event date range; the end date is exclusive."
+      }
+    ]
+  },
+  "ui_check": {
+    "product_analytics_default": {
+      "dashboard_id": 2,
+      "url_time_range": null,
+      "title": "GameStream product analytics (Trino)",
+      "charts": 8,
+      "rendered": 8,
+      "error_alerts": 0,
+      "chart_data": [
+        {
+          "slice_id": 4,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [],
+          "rowcount": 3,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 4,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [],
+          "rowcount": 3,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 5,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [],
+          "rowcount": 2,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 5,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [],
+          "rowcount": 2,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 6,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [],
+          "rowcount": 20,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 6,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [],
+          "rowcount": 20,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 7,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 34,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 7,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 34,
+          "status": "success",
+          "error": null
+        }
+      ],
+      "screenshot": "superset/exports/product_analytics_reimport_2026-12-24.png"
+    },
+    "product_analytics_feb1": {
+      "dashboard_id": 2,
+      "url_time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+      "title": "GameStream product analytics (Trino)",
+      "charts": 8,
+      "rendered": 8,
+      "error_alerts": 0,
+      "chart_data": [
+        {
+          "slice_id": 4,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [],
+          "rowcount": 1,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 4,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [],
+          "rowcount": 1,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 5,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [],
+          "rowcount": 1,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 5,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [],
+          "rowcount": 1,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 6,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [],
+          "rowcount": 20,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 6,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [],
+          "rowcount": 20,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 7,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 1,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 7,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 1,
+          "status": "success",
+          "error": null
+        }
+      ],
+      "screenshot": "superset/exports/product_analytics_feb01_reimport_2026-12-24.png"
+    },
+    "live_operations_default": {
+      "dashboard_id": 1,
+      "url_time_range": null,
+      "title": "GameStream live operations (ClickHouse)",
+      "charts": 6,
+      "rendered": 6,
+      "error_alerts": 0,
+      "chart_data": [
+        {
+          "slice_id": 1,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 48939,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 1,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 48939,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 2,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 48939,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 2,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 48939,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 3,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 48939,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 3,
+          "time_range": "2026-01-01T00:00:00 : 2026-02-04T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 48939,
+          "status": "success",
+          "error": null
+        }
+      ],
+      "screenshot": "superset/exports/live_operations_reimport_2026-12-24.png"
+    },
+    "live_operations_feb1": {
+      "dashboard_id": 1,
+      "url_time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+      "title": "GameStream live operations (ClickHouse)",
+      "charts": 6,
+      "rendered": 6,
+      "error_alerts": 0,
+      "chart_data": [
+        {
+          "slice_id": 1,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 1425,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 1,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 1425,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 2,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 1425,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 2,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 1425,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 3,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 1425,
+          "status": "success",
+          "error": null
+        },
+        {
+          "slice_id": 3,
+          "time_range": "2026-02-01T00:00:00 : 2026-02-02T00:00:00",
+          "post_processing": [
+            "pivot",
+            "resample",
+            "flatten"
+          ],
+          "rowcount": 1425,
+          "status": "success",
+          "error": null
+        }
+      ],
+      "screenshot": "superset/exports/live_operations_feb01_reimport_2026-12-24.png"
+    }
+  },
+  "criteria": {
+    "F1": {
+      "ok": true,
+      "problems": []
+    },
+    "F2": {
+      "ok": true,
+      "problems": []
+    },
+    "F3": {
+      "ok": false,
+      "per_dashboard": [
+        {
+          "GameStream product analytics (Trino)": {
+            "ok": false,
+            "problems": [
+              "drew 8/8, want 4",
+              "8 chart requests for 4 charts, want 4"
+            ]
+          }
+        },
+        {
+          "GameStream live operations (ClickHouse)": {
+            "ok": false,
+            "problems": [
+              "drew 6/6, want 3",
+              "6 chart requests for 3 charts, want 3"
+            ]
+          }
+        }
+      ]
+    },
+    "F4": {
+      "ok": false,
+      "per_dashboard": [
+        {
+          "GameStream product analytics (Trino)": {
+            "ok": false,
+            "problems": [
+              "drew 8/8, want 4",
+              "8 chart requests for 4 charts, want 4"
+            ]
+          }
+        },
+        {
+          "GameStream live operations (ClickHouse)": {
+            "ok": false,
+            "problems": [
+              "drew 6/6, want 3",
+              "6 chart requests for 3 charts, want 3"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "outcome": "fail",
+  "superset_log_tail": "26 10:44:25] \"GET /api/v1/dashboard/1/charts HTTP/1.1\" 200 -\n2026-12-24 10:44:25,959:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:25] \"GET /api/v1/database/?q=(filters:!((col:database_name,opr:neq,value:examples))) HTTP/1.1\" 200 -\n2026-12-24 10:44:25,983:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:25] \"GET /static/assets/DashboardContainer.fe879258e48adea36d50.chunk.css HTTP/1.1\" 200 -\n2026-12-24 10:44:25,992:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:25] \"GET /api/v1/database/?q=(filters:!((col:allow_file_upload,opr:upload_is_enabled,value:!t))) HTTP/1.1\" 200 -\n2026-12-24 10:44:26,170:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:26] \"GET /api/v1/dashboard/1/datasets HTTP/1.1\" 200 -\n2026-12-24 10:44:26,773:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:26] \"GET /static/assets/20a37b45e31022bfe4b1.chunk.js HTTP/1.1\" 200 -\n2026-12-24 10:44:26,775:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:26] \"GET /static/assets/c147ab38ea38fe4066fd.chunk.js HTTP/1.1\" 200 -\n2026-12-24 10:44:26,780:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:26] \"GET /static/assets/247300ab97e2d7980e6b.chunk.js HTTP/1.1\" 200 -\n2026-12-24 10:44:26,789:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:26] \"GET /static/assets/4ae78dae7a1620d9583e.chunk.js HTTP/1.1\" 200 -\n2026-12-24 10:44:26,798:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:26] \"GET /static/assets/731d861684b34511704e.chunk.js HTTP/1.1\" 200 -\n2026-12-24 10:44:26,814:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:26] \"GET /static/assets/2bb4aa52e3780b344156.chunk.js HTTP/1.1\" 200 -\n2026-12-24 10:44:27,979:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:27] \"GET /api/v1/dashboard/favorite_status/?q=!(1) HTTP/1.1\" 200 -\n2026-12-24 10:44:29,881:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:29] \"POST /api/v1/chart/data?form_data={\"slice_id\":1}&dashboard_id=1 HTTP/1.1\" 200 -\n2026-12-24 10:44:29,899:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:29] \"POST /api/v1/chart/data?form_data={\"slice_id\":1}&dashboard_id=1 HTTP/1.1\" 200 -\n2026-12-24 10:44:29,945:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:29] \"GET /static/assets/91cba9842a3af825c4d6.chunk.js HTTP/1.1\" 200 -\n2026-12-24 10:44:29,946:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:29] \"POST /api/v1/chart/data?form_data={\"slice_id\":2}&dashboard_id=1 HTTP/1.1\" 200 -\n2026-12-24 10:44:30,204:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:30] \"GET /static/assets/0d860dc06443b723e286.chunk.js HTTP/1.1\" 200 -\n2026-12-24 10:44:30,242:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:30] \"POST /api/v1/chart/data?form_data={\"slice_id\":3}&dashboard_id=1 HTTP/1.1\" 200 -\n2026-12-24 10:44:30,281:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:30] \"GET /static/assets/f870c61d2848c17d8d65.chunk.js HTTP/1.1\" 200 -\n2026-12-24 10:44:30,282:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:30] \"POST /api/v1/chart/data?form_data={\"slice_id\":3}&dashboard_id=1 HTTP/1.1\" 200 -\n2026-12-24 10:44:30,321:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:30] \"GET /api/v1/time_range/?q='2026-02-01T00:00:00+:%202026-02-02T00:00:00' HTTP/1.1\" 200 -\n2026-12-24 10:44:30,405:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:30] \"POST /api/v1/chart/data?form_data={\"slice_id\":2}&dashboard_id=1 HTTP/1.1\" 200 -\n2026-12-24 10:44:30,440:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:30] \"GET /api/v1/time_range/?q='2026-02-01T00:00:00+:%202026-02-02T00:00:00' HTTP/1.1\" 200 -\n2026-12-24 10:44:30,599:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:30] \"\u001b[35m\u001b[1mPOST /api/v1/dashboard/1/filter_state?tab_id=1 HTTP/1.1\u001b[0m\" 201 -\n2026-12-24 10:44:30,635:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:30] \"GET /api/v1/time_range/?q='2026-02-01T00:00:00+:%202026-02-02T00:00:00' HTTP/1.1\" 200 -\n2026-12-24 10:44:30,681:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:30] \"POST /superset/log/?explode=events&dashboard_id=1 HTTP/1.1\" 200 -\n2026-12-24 10:44:31,819:INFO:werkzeug:172.25.0.1 - - [24/Dec/2026 10:44:31] \"POST /superset/log/?explode=events&dashboard_id=1 HTTP/1.1\" 200 -\n",
+  "log": [
+    "compose up: exit 0 e-db-1 Started \n Container gamestream-full-minio-1 Started \n Container gamestream-full-metastore-db-1 Waiting \n Container gamestream-full-clickhouse-1 Started \n Container gamestream-full-metastore-db-1 Healthy \n Container gamestream-full-trino-1 Starting \n Container gamestream-full-trino-1 Started \n",
+    "build: exit 0 75cda1ffa2ed71b21351f\n#6 exporting manifest list sha256:45bf195c56888d7f110fcef5b566aa5b841ee1cd9e775cda1ffa2ed71b21351f 0.0s done\n#6 naming to docker.io/library/gamestream-superset:reimport-20261224 done\n#6 unpacking to docker.io/library/gamestream-superset:reimport-20261224 0.0s done\n#6 DONE 0.2s\n",
+    "run: exit 0 ",
+    "rm -f gs-reimport-superset: exit 0",
+    "volume rm gs_reimport_superset_home: exit 0",
+    "metastore-db trino clickhouse: exit 0"
+  ],
+  "free_gib_end": 46.41,
+  "finished_utc": "2026-12-24T10:44:44+00:00"
+}
