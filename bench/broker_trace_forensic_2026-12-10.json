@@ -4030,5 +4030,5 @@
     }
   },
   "free_kib_after": 11290632,
-  "raw_dump_dir": "/private/tmp/claude-501/-Users-manirudh-Desktop-Projects/f30e6ff6-2408-4ab8-b17a-3f631ce9057e/scratchpad/p03_gamestream/raw"
+  "raw_dump_dir": "<session-scratch>/f30e6ff6-2408-4ab8-b17a-3f631ce9057e/scratchpad/p03_gamestream/raw"
 }

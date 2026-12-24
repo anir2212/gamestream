@@ -8,7 +8,7 @@
 // With a time range, it is put in the URL as the dashboard's date-filter value
 // (filter id NATIVE_FILTER-gamestream-date-<dashboard-id>, set by superset_dashboards.py),
 // exactly as Superset encodes a changed native filter. Without one, the filter's
-// saved default applies.
+// saved default applies. SUPERSET_BASE and FILTER_ID override the instance URL and filter ID.
 import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -23,7 +23,9 @@ const BASE = process.env.SUPERSET_BASE || "http://127.0.0.1:18088";
 const CHROME = process.env.CHROME ||
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PORT = 9333;
-const filterId = `NATIVE_FILTER-gamestream-date-${dashId}`;
+// FILTER_ID overrides the derived ID, for a re-imported dashboard whose new numeric ID differs
+// from the one its filter was created under.
+const filterId = process.env.FILTER_ID || `NATIVE_FILTER-gamestream-date-${dashId}`;
 const profile = mkdtempSync(join(tmpdir(), "gamestream-chrome-"));
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`,
   `--user-data-dir=${profile}`, "--window-size=1600,1300", "--no-first-run",

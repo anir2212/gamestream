@@ -13,18 +13,27 @@ synthetic data's real dates (``--time-range``). Line charts are resampled to
 their own grain with empty periods left as nulls, so a gap between days is drawn
 as a gap rather than a straight line. Objects whose names already exist are
 updated in place, so a second run does not duplicate them.
+
+Each chart's place in the dashboard layout carries the chart's UUID. Superset's
+exporter treats a chart not referenced by UUID as an orphan and appends a second
+copy of it, which then appears twice after an import (found on 24 December 2026;
+see RESULTS.md). The builder refuses to write an export whose layout lists a chart
+more than once or without its UUID.
 """
 
 from __future__ import annotations
 
 import argparse
 import http.cookiejar
+import io
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import NamedTuple
+from zipfile import ZipFile
 
 BASE = "http://127.0.0.1:18088"
 DATABASES = {
@@ -211,7 +220,7 @@ def dashboard_metadata(dashboard_id: int, chart_ids: list[int], time_range: str)
             "label_colors": {}, "shared_label_colors": {}}
 
 
-def layout(title: str, charts: list[tuple[int, str]]) -> dict:
+def layout(title: str, charts: list[tuple[int, str]], uuids: dict[int, str] | None = None) -> dict:
     position = {"DASHBOARD_VERSION_KEY": "v2",
                 "ROOT_ID": {"type": "ROOT", "id": "ROOT_ID", "children": ["GRID_ID"]},
                 "GRID_ID": {"type": "GRID", "id": "GRID_ID", "children": [],
@@ -230,7 +239,61 @@ def layout(title: str, charts: list[tuple[int, str]]) -> dict:
                              "parents": ["ROOT_ID", "GRID_ID", row_id],
                              "meta": {"chartId": chart_id, "width": 6, "height": 50,
                                       "sliceName": name}}
+            if uuids and chart_id in uuids:
+                position[key]["meta"]["uuid"] = uuids[chart_id]
     return position
+
+
+def export_chart_uuids(archive: bytes) -> dict[int, str]:
+    """Chart ID -> UUID from a Superset chart export (files are named ``<name>_<id>.yaml``)."""
+    found = {}
+    with ZipFile(io.BytesIO(archive)) as zf:
+        for name in zf.namelist():
+            match = re.search(r"/charts/[^/]+_(\d+)\.yaml$", name)
+            uuid = re.search(r"^uuid: (\S+)$", zf.read(name).decode(), re.M) if match else None
+            if match and uuid:
+                found[int(match.group(1))] = uuid.group(1).strip("'\"")
+    return found
+
+
+def chart_uuids(client: Client, chart_ids: list[int]) -> dict[int, str]:
+    ids = ",".join(str(item) for item in chart_ids)
+    return export_chart_uuids(client.call("GET", f"/api/v1/chart/export/?q=!({ids})", raw=True))
+
+
+def position_charts(position_yaml: str) -> list[tuple[str, int | None, str | None]]:
+    """(layout key, chartId, uuid) for every CHART entry in an exported dashboard's position.
+
+    Reads the exporter's YAML text without a YAML library: each chart entry is a mapping
+    ``CHART-...:`` holding ``type: CHART`` and, in ``meta``, an optional ``uuid``.
+    """
+    entries = []
+    blocks = re.split(r"^  (CHART-[\w-]+):\n", position_yaml, flags=re.M)
+    for key, body in zip(blocks[1::2], blocks[2::2], strict=True):
+        body = re.split(r"^  \S", body, maxsplit=1, flags=re.M)[0]
+        uuid = re.search(r"^ {6}uuid: (\S+)$", body, re.M)
+        chart_id = re.search(r"^ {6}chartId: (\d+)$", body, re.M)
+        entries.append((key, int(chart_id.group(1)) if chart_id else None,
+                        uuid.group(1).strip("'\"") if uuid else None))
+    return entries
+
+
+def export_problems(archive: bytes) -> list[str]:
+    """Charts listed more than once, or without a UUID, in an exported dashboard's layout."""
+    problems = []
+    with ZipFile(io.BytesIO(archive)) as zf:
+        for name in zf.namelist():
+            if "/dashboards/" not in name:
+                continue
+            text = zf.read(name).decode()
+            position = text.split("\nposition:\n", 1)[1].split("\nmetadata:\n", 1)[0]
+            entries = position_charts("\n" + position + "\n")
+            if any(uuid is None for _, _, uuid in entries):
+                problems.append(f"{name}: chart entry without uuid")
+            chart_ids = [chart_id for _, chart_id, _ in entries]
+            if len(set(chart_ids)) != len(chart_ids):
+                problems.append(f"{name}: a chart is listed more than once")
+    return problems
 
 
 def summarize(result: dict, chart: Chart) -> dict:
@@ -309,7 +372,7 @@ def main() -> int:
         chart_ids = [chart_id for chart_id, _ in charts]
         dashboard_id = client.find("dashboard", "dashboard_title", title)
         body = {"dashboard_title": title, "published": True,
-                "position_json": json.dumps(layout(title, charts))}
+                "position_json": json.dumps(layout(title, charts, chart_uuids(client, chart_ids)))}
         if not dashboard_id:
             dashboard_id = client.call("POST", "/api/v1/dashboard/", body)["id"]
         body["json_metadata"] = json.dumps(
@@ -324,6 +387,9 @@ def main() -> int:
 
     ids = ",".join(str(item) for item in dashboard_ids)
     archive = client.call("GET", f"/api/v1/dashboard/export/?q=!({ids})", raw=True)
+    problems = export_problems(archive)
+    if problems:
+        raise RuntimeError(f"export layout is not self-contained: {problems}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_bytes(archive)
     report["export"] = {"file": str(args.out), "bytes": len(archive)}
